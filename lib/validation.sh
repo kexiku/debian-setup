@@ -1,13 +1,12 @@
 [[ -n "${_LIB_VALIDATION_LOADED:-}" ]] && return || _LIB_VALIDATION_LOADED=1
 
 source "${ROOT_DIR}/lib/config.sh"
-source "${ROOT_DIR}/lib/print.sh"
+source "${ROOT_DIR}/lib/helpers.sh"
 
 validate_array() {
-  local arr="$1"
   local error_msg
 
-  error_msg=$(jq -r --arg arr "$arr" '
+  error_msg=$(jq -r --arg arr "$1" '
     if has($arr) | not then
       "Missing the \"\($arr)\" array."
     elif .[$arr] | type != "array" then
@@ -22,16 +21,15 @@ validate_array() {
     ' "$MANIFEST")
 
   if [[ -n $error_msg ]]; then
-    print_error "${MANIFEST}: ${error_msg}" >&2
+    error "${MANIFEST}: ${error_msg}"
     return 1
   fi
 }
 
 validate_object() {
-  local obj="$1"
   local error_msg
 
-  error_msg=$(jq -r --arg obj "$obj" '
+  error_msg=$(jq -r --arg obj "$1" '
     if has($obj) | not then
       "Missing the \"\($obj)\" object."
     elif .[$obj] | type != "object" then
@@ -44,7 +42,7 @@ validate_object() {
     ' "$MANIFEST")
 
   if [[ -n $error_msg ]]; then
-    print_error "${MANIFEST}: ${error_msg}" >&2
+    error "${MANIFEST}: ${error_msg}"
     return 1
   fi
 }

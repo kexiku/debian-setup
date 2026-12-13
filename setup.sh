@@ -13,9 +13,6 @@ prevent_root
 require_file "$MANIFEST"
 install_dependencies
 
-# === Menu ===
-printf '=== %s%s%s ===\n\n' "$BOLD_RED" "Debian Setup" "$RESET"
-
 options=(
   "Install apt packages"
   "Install Flatpak apps"
@@ -41,8 +38,9 @@ call_menu() {
     esac
   done
 
-  print_header "Would you like to do something else?"
+  header "Would you like to do something else?"
   call_menu
 }
 
+welcome
 call_menu

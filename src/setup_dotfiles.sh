@@ -18,7 +18,7 @@ setup_dotfiles() {
   (cd "$target" && bash "$setup_script")
 }
 
-print_header "The script is about to clone the following GitHub repository:"
+header "The script is about to clone the following GitHub repository:"
 printf '* %s%s%s\n' "$GREEN" "${repo%.git}" "$RESET"
 printf '\nAfter that, the dotfiles setup script (%s) will be executed.\n' "$setup_script"
 

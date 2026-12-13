@@ -34,7 +34,7 @@ make_directories() {
   mkdir -pv "${directories[@]}"
 }
 
-print_header "The script will create the following directories:"
+header "The script will create the following directories:"
 print_directories
 
 read -rp $'\nContinue? [Y/n] ' ans

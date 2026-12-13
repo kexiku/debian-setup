@@ -28,7 +28,7 @@ install_flatpaks() {
     | @tsv' "$MANIFEST")
 }
 
-print_header "The script is about to install the following Flatpak application(s):"
+header "The script is about to install the following Flatpak application(s):"
 print_flatpaks
 
 read -rp $'\nProceed to the installation? [Y/n] ' ans

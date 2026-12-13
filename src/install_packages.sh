@@ -22,7 +22,7 @@ install_packages() {
   sudo apt install -y "${packages[@]}"
 }
 
-print_header "The script is about to install the following apt package(s) on your system:"
+header "The script is about to install the following apt package(s) on your system:"
 print_packages
 
 read -rp $'\nProceed to the installation? [Y/n] ' ans

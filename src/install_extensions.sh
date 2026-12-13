@@ -27,7 +27,7 @@ install_extensions() {
   gext install "${ids[@]}"
 }
 
-print_header "The script is about to install the following Gnome extension(s):"
+header "The script is about to install the following Gnome extension(s):"
 print_extensions
 
 read -rp $'\nProceed to the installation? [Y/n] ' ans

@@ -1,18 +1,18 @@
 [[ -n "${_LIB_PREFLIGHT_LOADED:-}" ]] && return || _LIB_PREFLIGHT_LOADED=1
 
 source "${ROOT_DIR}/lib/config.sh"
-source "${ROOT_DIR}/lib/print.sh"
+source "${ROOT_DIR}/lib/helpers.sh"
 
 prevent_root() {
   if [[ $EUID -eq 0 ]]; then
-    print_error "The script should not be run as root." >&2
+    error "The script should not be run as root."
     return 1
   fi
 }
 
 require_file() {
   if [[ ! -f "$1" ]]; then
-    print_error "Cannot locate ${1}: file is missing." >&2
+    error "Cannot locate ${1}: file is missing."
     return 1
   fi
 }
@@ -34,7 +34,7 @@ install_dependencies() {
 
   (( ${#missing[@]} == 0 )) && return 0
 
-  print_header "This script requires the following apt package(s) to be installed:"
+  header "This script requires the following apt package(s) to be installed:"
 
   for pkg in "${missing[@]}"; do
     printf '* %s%s%s\n' "$GREEN" "$pkg" "$RESET"
@@ -45,7 +45,7 @@ install_dependencies() {
     sudo apt update
     sudo apt install -y "${missing[@]}"
   else
-    print_error "Missing required dependencies." >&2
+    error "Missing required dependencies."
     return 1
   fi
 }
