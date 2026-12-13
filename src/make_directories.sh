@@ -41,8 +41,8 @@ read -rp $'\nContinue? [Y/n] ' ans
 if [[ "${ans:-y}" =~ ^[Yy]$ ]]; then
   make_directories
 else
-  echo "Cancelled."
+  printf 'Cancelled.\n'
   exit 0
 fi
 
-echo "Done!"
+finished

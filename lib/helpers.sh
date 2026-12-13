@@ -18,6 +18,10 @@ header() {
   printf '\n%s%s%s\n' "$BOLD" "$1" "$RESET"
 }
 
+finished() {
+  printf 'Done!\n'
+}
+
 error() {
   printf '%s%s%s\n' "$BOLD_RED" "$1" "$RESET" >&2
 }

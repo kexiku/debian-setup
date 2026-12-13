@@ -29,8 +29,8 @@ read -rp $'\nProceed to the installation? [Y/n] ' ans
 if [[ "${ans:-y}" =~ ^[Yy]$ ]]; then
   install_packages
 else
-  echo "Cancelled."
+  printf 'Cancelled.\n'
   exit 0
 fi
 
-echo "Done!"
+finished

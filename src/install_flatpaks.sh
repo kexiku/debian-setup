@@ -35,16 +35,16 @@ read -rp $'\nProceed to the installation? [Y/n] ' ans
 if [[ "${ans:-y}" =~ ^[Yy]$ ]]; then
   install_flatpaks
 else
-  echo "Cancelled."
+  printf "Cancelled.\n"
   exit 0
 fi
 
-echo "A session restart is required for installed app(s) to be appeared on your desktop."
+printf 'A session restart is required for installed app(s) to be appeared on your desktop.\n'
 read -rp 'Log out now? [Y/n] ' ans
 if [[ "${ans:-y}" =~ ^[Yy]$ ]]; then
   request_logout
 else
-  echo "Skipping session restart."
+  printf 'Skipping session restart.\n'
 fi
 
-echo "Done!"
+finished
