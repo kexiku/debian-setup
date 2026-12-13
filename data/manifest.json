@@ -20,6 +20,7 @@
 		{ "name": "python3-venv" },
 		{ "name": "rsync" },
 		{ "name": "seahorse" },
+		{ "name": "shellcheck"},
 		{ "name": "sqlite3" },
 		{ "name": "stow" },
 		{ "name": "tldr" },
@@ -49,6 +50,7 @@
 		{ "location": "data", "name": "applications" },
 		{ "location": "data", "name": "fonts" },
 		{ "location": "data", "name": "icons" },
-		{ "location": "state", "name": "mpd" }
+		{ "location": "state", "name": "mpd" },
+		{ "location": "state", "name": "nano/backups" }
 	]
 }
