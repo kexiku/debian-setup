@@ -47,10 +47,14 @@
 		{ "location": "home", "name": "Torrents" },
 		{ "location": "cache", "name": "mpd" },
 		{ "location": "config", "name": "autostart" },
+		{ "location": "config", "name": "zsh/themes" },
 		{ "location": "data", "name": "applications" },
 		{ "location": "data", "name": "fonts" },
 		{ "location": "data", "name": "icons" },
 		{ "location": "state", "name": "mpd" },
 		{ "location": "state", "name": "nano/backups" }
-	]
+	],
+	"dotfiles": {
+		"repo": "https://github.com/kexiku/dotfiles.git"
+	}
 }

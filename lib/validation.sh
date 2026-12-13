@@ -26,3 +26,25 @@ validate_array() {
     return 1
   fi
 }
+
+validate_object() {
+  local obj="$1"
+  local error_msg
+
+  error_msg=$(jq -r --arg obj "$obj" '
+    if has($obj) | not then
+      "Missing the \"\($obj)\" object."
+    elif .[$obj] | type != "object" then
+      "\"\($obj)\" is not a valid object."
+    elif .[$obj] | length == 0 then
+      "The \"\($obj)\" object is empty."
+    else
+      empty
+    end
+    ' "$MANIFEST")
+
+  if [[ -n $error_msg ]]; then
+    print_error "${MANIFEST}: ${error_msg}" >&2
+    return 1
+  fi
+}

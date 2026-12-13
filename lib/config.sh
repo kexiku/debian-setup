@@ -6,6 +6,7 @@ MANIFEST="${ROOT_DIR}/data/manifest.json"
 # Package dependencies
 DEPENDENCIES=(
   "flatpak"
+  "git"
   "jq"
   "pipx"
 )
